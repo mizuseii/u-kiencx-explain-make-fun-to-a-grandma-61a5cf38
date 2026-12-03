@@ -34,6 +34,16 @@ if (ENTRY.trim().length === 0 || ENTRY.includes("\n") || ENTRY.includes("\r")) {
   throw new Error("entry must be a single non-blank line");
 }
 
+// The brief requires plain words a grandma follows on one reading —
+// no jargon left standing. Guard the two jargon words the draft
+// deliberately avoids ("bounty", "AI agent"): the entry says "prize
+// contests" and "clever robot helpers" instead.
+for (const jargon of ["bounty", "AI agent"]) {
+  if (ENTRY.includes(jargon)) {
+    throw new Error(`entry uses jargon: ${jargon}`);
+  }
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 // A trailing newline is the file's line ending, not a second line: the
